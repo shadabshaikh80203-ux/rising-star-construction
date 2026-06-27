@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rising Star Construction Pro+</title>
+<style>
+body{font-family:Arial;background:#eef2f5;max-width:700px;margin:20px auto;padding:15px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px #ccc}
+h2{text-align:center}
+input,select,textarea,button{width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid #bbb}
+button{font-weight:bold}
+.small{font-size:12px;color:#666}
+</style></head>
+<body><div class="card">
+<h2>🏗️ Rising Star Construction</h2>
+<input id="client" placeholder="Client Name">
+<select id="ptype"><option>Plan</option><option>Elevation</option><option>Estimate</option></select>
+<input id="file" placeholder="File Name (e.g. Front_Elevation.pdf)">
+<input id="invoice" placeholder="Invoice No. (e.g. RSC-001)">
+<input id="amount" type="number" placeholder="Amount ₹">
+<p class="small">Date: <span id="dt"></span></p>
+<button onclick="gen()">Generate</button>
+<textarea id="out" rows="14"></textarea>
+<button onclick="navigator.clipboard.writeText(out.value)">Copy Message</button>
+<button onclick="window.open('https://wa.me/?text='+encodeURIComponent(out.value))">Send on WhatsApp</button>
+</div>
+<script>
+dt.innerText=new Date().toLocaleDateString();
+function gen(){
+let c=client.value||'Client';
+let p=ptype.value,f=file.value||'Final File',i=invoice.value||'-',a=amount.value||0;
+let upi=`upi://pay?pa=7030324436@axl&pn=Shadab%20Shaikh&am=${a}&cu=INR`;
+out.value=`🏗️ Rising Star Construction
+
+Hello ${c},
+
+Your ${p} is ready.
+
+📄 File : ${f}
+🧾 Invoice : ${i}
+💰 Amount : ₹${a}
+
+Please complete the payment using the link below:
+
+${upi}
+
+Payment receive hote hi final PDF/DWG/Excel turant share kar di jayegi.
+
+Thank you,
+Rising Star Construction`;
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW registered'))
+      .catch(() => console.log('SW failed'));
+  });
+}
+</script>
+
+</body></html>
